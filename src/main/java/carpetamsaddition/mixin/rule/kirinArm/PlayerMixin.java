@@ -22,17 +22,18 @@ package carpetamsaddition.mixin.rule.kirinArm;
 
 import carpetamsaddition.CarpetAMSAdditionSettings;
 
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.state.BlockState;
 
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin {
-    @ModifyReturnValue(method = "getDestroySpeed", at = @At("RETURN"))
-    private float getBlockBreakingSpeed(float original) {
-        return CarpetAMSAdditionSettings.kirinArm ? Float.MAX_VALUE : original;
+    @WrapMethod(method = "getDestroySpeed")
+    private float modifyBlockBreakingSpeed(BlockState blockState, Operation<Float> original) {
+        return CarpetAMSAdditionSettings.kirinArm ? Float.MAX_VALUE : original.call(blockState);
     }
 }
