@@ -16,8 +16,11 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.arguments.blocks.BlockPredicateArgument;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.MinecraftServer;
-//#if MC>=11904
+//#if MC>=11904 && MC<260400
 import net.minecraft.commands.CommandBuildContext;
+//#endif
+//#if MC>=260400
+//$$ import net.minecraft.core.registries.Registries;
 //#endif
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -45,13 +48,17 @@ public class LoaderCondition {
     private transient Commands parsedWith;
 
     protected void compile(MinecraftServer server) throws CommandSyntaxException {
+        StringReader reader = new StringReader(block);
+        //#if MC>=260400
+        //$$ BlockPredicateArgument.Result parsed = BlockPredicateArgument.parse(server.registryAccess().lookupOrThrow(Registries.BLOCK), reader);
+        //#else
         BlockPredicateArgument parser = BlockPredicateArgument.blockPredicate(
             //#if MC>=11904
             CommandBuildContext.simple(server.registryAccess(), server.getWorldData().enabledFeatures())
             //#endif
         );
-        StringReader reader = new StringReader(block);
         BlockPredicateArgument.Result parsed = parser.parse(reader);
+        //#endif
         Predicate<BlockInWorld> predicate;
         //#if MC>=11904
         predicate = parsed;

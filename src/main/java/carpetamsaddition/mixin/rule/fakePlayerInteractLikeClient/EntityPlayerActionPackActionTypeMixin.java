@@ -44,6 +44,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(targets = "carpet.helpers.EntityPlayerActionPack$ActionType$1")
 public abstract class EntityPlayerActionPackActionTypeMixin {
+    //#if MC<260400
     @WrapOperation(
         method = "execute(Lnet/minecraft/server/level/ServerPlayer;Lcarpet/helpers/EntityPlayerActionPack$Action;)Z",
         at = @At(
@@ -85,6 +86,7 @@ public abstract class EntityPlayerActionPackActionTypeMixin {
 
         return originalResult;
     }
+    //#endif
 
     //#if MC>=12100
     @WrapOperation(
@@ -107,6 +109,12 @@ public abstract class EntityPlayerActionPackActionTypeMixin {
         //#endif
         Operation<InteractionResult> original
     ) {
+        //#if MC>=260400
+        //$$ if (CarpetAMSAdditionSettings.fakePlayerInteractLikeClient && entity instanceof ArmorStand && !((ArmorStand) entity).isMarker() && player.getItemInHand(hand).getItem() != Items.NAME_TAG && !player.isSpectator()) {
+        //$$     return InteractionResult.PASS;
+        //$$ }
+        //#endif
+
         InteractionResult originalResult = original.call(
             player, entity,
             //#if MC>=260000
