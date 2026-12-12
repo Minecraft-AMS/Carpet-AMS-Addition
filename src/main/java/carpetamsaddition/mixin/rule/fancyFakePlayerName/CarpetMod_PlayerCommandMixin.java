@@ -40,7 +40,11 @@ public abstract class CarpetMod_PlayerCommandMixin {
         method = "spawn",
         at = @At(
             value = "INVOKE",
+            //#if MC>=260400
+            //$$ target = "Lnet/minecraft/commands/arguments/StringArgument;getString(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Ljava/lang/String;"
+            //#else
             target = "Lcom/mojang/brigadier/arguments/StringArgumentType;getString(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Ljava/lang/String;"
+            //#endif
         ),
         remap = false
     )
@@ -55,7 +59,11 @@ public abstract class CarpetMod_PlayerCommandMixin {
         method = "cantSpawn",
         at = @At(
             value = "INVOKE",
+            //#if MC>=260400
+            //$$ target = "Lnet/minecraft/commands/arguments/StringArgument;getString(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Ljava/lang/String;"
+            //#else
             target = "Lcom/mojang/brigadier/arguments/StringArgumentType;getString(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Ljava/lang/String;"
+            //#endif
         ),
         require = 1,
         remap = false

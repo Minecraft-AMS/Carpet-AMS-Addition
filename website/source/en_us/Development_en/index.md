@@ -52,6 +52,7 @@ Check the implementation's preprocessor conditions and actual supported versions
 
 |        Game Version        | Development Status |                                                  Last Supported Version                                                   |
 |:--------------------------:|:------------------:|:-------------------------------------------------------------------------------------------------------------------------:|
+| 26.4 | ✔ | --- |
 |            26.3            |         ✔          |                                                            ---                                                            |
 |            26.2            |         ✔          |                                                            ---                                                            |
 |           26.1.2           |         ✔          |                                                            ---                                                            |

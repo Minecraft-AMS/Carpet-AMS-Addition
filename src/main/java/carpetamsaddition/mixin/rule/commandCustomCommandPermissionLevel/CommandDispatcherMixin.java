@@ -44,6 +44,7 @@ public abstract class CommandDispatcherMixin {
         CustomCommandPermissionLevelCommand.DEFAULT_PERMISSION_MAP.putIfAbsent(command.getLiteral(), command.getRequirement());
     }
 
+    //#if MC<260400
     @Inject(
         method = "register",
         at = @At(
@@ -58,4 +59,5 @@ public abstract class CommandDispatcherMixin {
             command.requires(source -> CommandHelper.hasPermissionLevel(source, level));
         }
     }
+    //#endif
 }

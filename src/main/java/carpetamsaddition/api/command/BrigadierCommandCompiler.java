@@ -28,6 +28,11 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
+//#if MC>=260400
+//$$ import carpet.helpers.CommandSourceRequirement;
+//$$ import net.minecraft.commands.suggestions.SuggestionProviders;
+//$$ import com.mojang.brigadier.context.CommandContext;
+//#endif
 
 /**
  * 将 AMS 指令描述树编译为 Brigadier 节点的内部适配器
@@ -40,7 +45,11 @@ public final class BrigadierCommandCompiler {
      */
     public static void register(CommandBuilder definition, CommandRegistrationContext context) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(definition.requireName());
+        //#if MC>=260400
+        //$$ root.requires(new CommandSourceRequirement<CommandSourceStack>(definition.requirement()));
+        //#else
         root.requires(definition.requirement());
+        //#endif
         attach(root, definition.root(), context);
         context.dispatcher().register(root);
     }
@@ -70,7 +79,11 @@ public final class BrigadierCommandCompiler {
         RequiredArgumentBuilder<CommandSourceStack, ?> builder = Commands.argument(node.argument.getName(), type);
 
         if (node.argument.suggestions() != null) {
+            //#if MC>=260400
+            //$$ builder.suggests(SuggestionProviders.serverOnly((server, suggestionContext, suggestionsBuilder) -> node.argument.suggestions().getSuggestions((CommandContext) suggestionContext, suggestionsBuilder)));
+            //#else
             builder.suggests(node.argument.suggestions());
+            //#endif
         }
 
         return builder;

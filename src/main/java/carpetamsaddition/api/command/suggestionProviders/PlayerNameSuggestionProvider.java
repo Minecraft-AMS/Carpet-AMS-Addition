@@ -26,7 +26,11 @@ import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 
 import net.minecraft.commands.CommandSourceStack;
+//#if MC>=260400
+//$$ import net.minecraft.commands.suggestions.SuggestionContext;
+//#else
 import net.minecraft.commands.SharedSuggestionProvider;
+//#endif
 
 import java.util.concurrent.CompletableFuture;
 
@@ -45,6 +49,10 @@ public class PlayerNameSuggestionProvider implements SuggestionProvider<CommandS
      */
     @Override
     public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
+        //#if MC>=260400
+        //$$ return SuggestionContext.suggest(((SuggestionContext) (Object) context.getSource()).server().getPlayerNames(), builder);
+        //#else
         return SharedSuggestionProvider.suggest(context.getSource().getServer().getPlayerNames(), builder);
+        //#endif
     }
 }

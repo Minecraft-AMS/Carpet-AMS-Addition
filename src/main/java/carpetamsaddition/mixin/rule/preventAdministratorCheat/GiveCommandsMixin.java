@@ -20,6 +20,10 @@
 
 package carpetamsaddition.mixin.rule.preventAdministratorCheat;
 
+//#if MC>=260400
+//$$ import carpet.helpers.CommandSourceRequirement;
+//#endif
+
 import carpetamsaddition.helpers.rule.preventAdministratorCheat.PermissionHelper;
 
 import net.minecraft.server.commands.GiveCommand;
@@ -44,6 +48,10 @@ public abstract class GiveCommandsMixin {
         allow = 2
     )
     private static Predicate<CommandSourceStack> preventCheat(Predicate<CommandSourceStack> predicate) {
+        //#if MC>=260400
+        //$$ return new CommandSourceRequirement<>(source -> predicate.test(source) && PermissionHelper.canCheat(source));
+        //#else
         return source -> predicate.test(source) && PermissionHelper.canCheat(source);
+        //#endif
     }
 }

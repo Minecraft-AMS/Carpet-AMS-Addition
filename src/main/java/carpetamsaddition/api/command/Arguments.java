@@ -21,15 +21,23 @@
 package carpetamsaddition.api.command;
 
 import com.mojang.brigadier.arguments.ArgumentType;
+//#if MC<260400
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+//#endif
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.minecraft.commands.CommandSourceStack;
+//#if MC>=260400
+//$$ import net.minecraft.commands.arguments.BooleanArgument;
+//$$ import net.minecraft.commands.arguments.FloatArgument;
+//$$ import net.minecraft.commands.arguments.IntegerArgument;
+//$$ import net.minecraft.commands.arguments.StringArgument;
+//#endif
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.commands.arguments.blocks.BlockPredicateArgument;
@@ -69,12 +77,20 @@ public final class Arguments {
 
             @Override
             public ArgumentType<?> createType(CommandRegistrationContext context) {
+                //#if MC>=260400
+                //$$ return BooleanArgument.bool();
+                //#else
                 return BoolArgumentType.bool();
+                //#endif
             }
 
             @Override
             public Boolean read(CommandContext<CommandSourceStack> context) {
+                //#if MC>=260400
+                //$$ return BooleanArgument.getBool(context, name);
+                //#else
                 return BoolArgumentType.getBool(context, name);
+                //#endif
             }
         };
     }
@@ -109,7 +125,19 @@ public final class Arguments {
      * @return 整数参数
      */
     public static CommandArgument<Integer> integer(String name, int minimum, int maximum) {
-        return simple(name, context -> IntegerArgumentType.integer(minimum, maximum), context -> IntegerArgumentType.getInteger(context, name));
+        return simple(
+            name,
+            //#if MC>=260400
+            //$$ context -> IntegerArgument.integer(minimum, maximum),
+            //#else
+            context -> IntegerArgumentType.integer(minimum, maximum),
+            //#endif
+            //#if MC>=260400
+            //$$ context -> IntegerArgument.getInteger(context, name)
+            //#else
+            context -> IntegerArgumentType.getInteger(context, name)
+            //#endif
+        );
     }
 
     /**
@@ -142,7 +170,19 @@ public final class Arguments {
      * @return 浮点参数
      */
     public static CommandArgument<Float> decimal(String name, float minimum, float maximum) {
-        return simple(name, context -> FloatArgumentType.floatArg(minimum, maximum), context -> FloatArgumentType.getFloat(context, name));
+        return simple(
+            name,
+            //#if MC>=260400
+            //$$ context -> FloatArgument.floatArg(minimum, maximum),
+            //#else
+            context -> FloatArgumentType.floatArg(minimum, maximum),
+            //#endif
+            //#if MC>=260400
+            //$$ context -> FloatArgument.getFloat(context, name)
+            //#else
+            context -> FloatArgumentType.getFloat(context, name)
+            //#endif
+        );
     }
 
     /**
@@ -152,7 +192,19 @@ public final class Arguments {
      * @return 单词参数
      */
     public static CommandArgument<String> word(String name) {
-        return simple(name, context -> StringArgumentType.word(), context -> StringArgumentType.getString(context, name));
+        return simple(
+            name,
+            //#if MC>=260400
+            //$$ context -> StringArgument.word(),
+            //#else
+            context -> StringArgumentType.word(),
+            //#endif
+            //#if MC>=260400
+            //$$ context -> StringArgument.getString(context, name)
+            //#else
+            context -> StringArgumentType.getString(context, name)
+            //#endif
+        );
     }
 
     /**
@@ -162,7 +214,19 @@ public final class Arguments {
      * @return 字符串参数
      */
     public static CommandArgument<String> string(String name) {
-        return simple(name, context -> StringArgumentType.string(), context -> StringArgumentType.getString(context, name));
+        return simple(
+            name,
+            //#if MC>=260400
+            //$$ context -> StringArgument.string(),
+            //#else
+            context -> StringArgumentType.string(),
+            //#endif
+            //#if MC>=260400
+            //$$ context -> StringArgument.getString(context, name)
+            //#else
+            context -> StringArgumentType.getString(context, name)
+            //#endif
+        );
     }
 
     /**
@@ -172,7 +236,19 @@ public final class Arguments {
      * @return 贪婪字符串参数
      */
     public static CommandArgument<String> greedyString(String name) {
-        return simple(name, context -> StringArgumentType.greedyString(), context -> StringArgumentType.getString(context, name));
+        return simple(
+            name,
+            //#if MC>=260400
+            //$$ context -> StringArgument.greedyString(),
+            //#else
+            context -> StringArgumentType.greedyString(),
+            //#endif
+            //#if MC>=260400
+            //$$ context -> StringArgument.getString(context, name)
+            //#else
+            context -> StringArgumentType.getString(context, name)
+            //#endif
+        );
     }
 
     /**
@@ -208,7 +284,7 @@ public final class Arguments {
         return simple(
             name,
             context -> BlockStateArgument.block(
-                //#if MC>=11904
+                //#if MC>=11904 && MC<260400
                 context.buildContext()
                 //#endif
             ),
@@ -221,7 +297,7 @@ public final class Arguments {
         return simple(
             name,
             context -> BlockPredicateArgument.blockPredicate(
-                //#if MC>=11904
+                //#if MC>=11904 && MC<260400
                 context.buildContext()
                 //#endif
             ),
@@ -247,7 +323,7 @@ public final class Arguments {
         return simple(
             name,
             context -> ItemArgument.item(
-                //#if MC>=11904
+                //#if MC>=11904 && MC<260400
                 context.buildContext()
                 //#endif
             ),
