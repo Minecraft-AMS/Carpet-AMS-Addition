@@ -21,7 +21,9 @@
 package carpetamsaddition.mixin.rule.itemAntiExplosion;
 
 import carpetamsaddition.utils.compat.DummyClass;
+
 import org.spongepowered.asm.mixin.Mixin;
+
 import top.byteeeee.annotationtoolbox.annotation.GameVersion;
 
 @GameVersion(version = "Minecraft <= 12006")

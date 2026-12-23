@@ -22,6 +22,12 @@ package carpetamsaddition.mixin.rule.itemAntiExplosion;
 
 import carpetamsaddition.CarpetAMSAdditionSettings;
 
+import com.llamalad7.mixinextras.sugar.Local;
+
+import net.minecraft.world.damagesource.DamageSource;
+//#if MC>=11904
+import net.minecraft.world.damagesource.DamageTypes;
+//#endif
 import net.minecraft.world.entity.item.ItemEntity;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -41,7 +47,18 @@ public abstract class ItemEntityMixin {
         at = @At("HEAD"),
         argsOnly = true
     )
-    private float noDamage(float damage) {
-        return !Objects.equals(CarpetAMSAdditionSettings.itemAntiExplosion, "false") ? 0 : damage;
+    private float noDamage(float damage, @Local(argsOnly = true) DamageSource source) {
+        if (
+            !Objects.equals(CarpetAMSAdditionSettings.itemAntiExplosion, "false") &&
+            //#if MC>=11904
+            source.is(DamageTypes.EXPLOSION)
+            //#else
+            //$$ ((DamageSourceAccessor) source).ams$IsExplosion()
+            //#endif
+        ) {
+            return 0;
+        }
+
+        return damage;
     }
 }
