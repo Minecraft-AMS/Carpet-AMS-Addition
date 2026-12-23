@@ -112,6 +112,7 @@
     "rule.infiniteTrades.MerchantOfferAccessor",
     "rule.infiniteTrades.MerchantOfferMixin",
     "rule.ironGolemNoDropFlower.EntityMixin",
+    "rule.itemAntiExplosion.DamageSourceAccessor",
     "rule.itemAntiExplosion.ExplosionMixin",
     "rule.itemAntiExplosion.ItemEntityMixin",
     "rule.itemAntiExplosion.ServerExplosionMixin",
