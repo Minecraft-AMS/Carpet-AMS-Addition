@@ -63,6 +63,7 @@
     "rule.destroyBlockPosWarningDisabled.ServerPlayerGameModeMixin",
     "rule.easyCompost.ComposterBlockMixin",
     "rule.easyGetPitcherPod.BlockMixin",
+    "rule.easyMaxLevelBeacon.BeaconBlockEntityAccessor",
     "rule.easyMaxLevelBeacon.BeaconBlockEntityMixin",
     "rule.easyMineDragonEgg.DragonEggBlockMixin",
     "rule.easyRefreshTrades.AbstractVillagerInvoker",

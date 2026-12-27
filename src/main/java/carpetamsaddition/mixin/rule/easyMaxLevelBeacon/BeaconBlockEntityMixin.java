@@ -22,63 +22,29 @@ package carpetamsaddition.mixin.rule.easyMaxLevelBeacon;
 
 import carpetamsaddition.CarpetAMSAdditionSettings;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+
 import net.minecraft.tags.BlockTags;
 import net.minecraft.core.BlockPos;
-//#if MC>=11700
 import net.minecraft.world.level.Level;
-//#endif
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 
 import org.spongepowered.asm.mixin.Mixin;
-//#if MC<11700
-//$$ import org.spongepowered.asm.mixin.Shadow;
-//#endif
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-//#if MC<11700
-//$$ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-//#else
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-//#endif
 
+import top.byteeeee.annotationtoolbox.annotation.GameVersion;
+
+@GameVersion(version = "Minecraft >= 1.17")
 @Mixin(BeaconBlockEntity.class)
-public abstract class BeaconBlockEntityMixin extends BlockEntity {
-    private BeaconBlockEntityMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        //#if MC<11700
-        //$$ super(type);
-        //#else
-        super(type, pos, state);
-        //#endif
-    }
+public abstract class BeaconBlockEntityMixin {
+    @WrapMethod(method = "updateBase")
+    private static int updateLevel(Level level, int i, int j, int k, Operation<Integer> original) {
+        BlockPos pos = new BlockPos(i, j - 1, k);
 
-    //#if MC<11700
-    //$$ @Shadow
-    //$$ private int levels;
-    //#endif
-
-    @Inject(method = "updateBase", at = @At("HEAD"), cancellable = true)
-    //#if MC<11700
-    //$$ private void updateLevel(int x, int y, int z, CallbackInfo ci) {
-    //#else
-    private static void updateLevel(Level world, int x, int y, int z, CallbackInfoReturnable<Integer> cir) {
-    //#endif
-        if (CarpetAMSAdditionSettings.easyMaxLevelBeacon) {
-            BlockPos pos = new BlockPos(x, y - 1, z);
-            //#if MC<11700
-            //$$ if (this.level != null && this.level.getBlockState(pos).is(BlockTags.BEACON_BASE_BLOCKS)) {
-            //#else
-            if (world.getBlockState(pos).is(BlockTags.BEACON_BASE_BLOCKS)) {
-            //#endif
-                //#if MC<11700
-                //$$ this.levels = 4;
-                //$$ ci.cancel();
-                //#else
-                cir.setReturnValue(4);
-                //#endif
-            }
+        if (CarpetAMSAdditionSettings.easyMaxLevelBeacon && level.getBlockState(pos).is(BlockTags.BEACON_BASE_BLOCKS)) {
+            return 4;
         }
+
+        return original.call(level, i, j, k);
     }
 }
